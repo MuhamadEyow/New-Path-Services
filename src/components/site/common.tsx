@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { useSettings } from "@/services/store";
 import { categories, values, services } from "@/data/content";
 import heroAsset from "@/assets/community-support.jpg.asset.json";
-import logoAsset from "@/assets/nps-original-logo.jpg.asset.json";
+import logoAsset from "@/assets/nps-supportive-wheel-emblem.png.asset.json";
 import familyAsset from "@/assets/family-community.jpg.asset.json";
 export const images = { support: heroAsset.url, family: familyAsset.url };
 export function Brand() {
@@ -15,7 +15,7 @@ export function Brand() {
       <img
         className="original-logo"
         src={logoAsset.url}
-        alt="Original New Path Services NPS logo"
+        alt="New Path Services NPS supportive wheel emblem"
       />
       <div className="wordmark-name">
         {s.name === "New Path Services, LLC" ? (

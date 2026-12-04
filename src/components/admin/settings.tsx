@@ -97,7 +97,7 @@ export function AdminSettings() {
             </div>
           </div>
           <p className="mt-5 text-sm text-muted-foreground">
-            Original company logo remains unchanged. Saved colors appear on the website.
+            The company emblem is shown exactly as supplied. Saved colors appear on the website.
           </p>
           <div className="theme-preview">
             <span>Website Theme Preview</span>

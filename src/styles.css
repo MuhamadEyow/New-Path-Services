@@ -1827,15 +1827,14 @@ html.reduce-motion *::after {
   transition: none !important;
 }
 .original-logo {
-  width: 66px;
-  height: 56px;
+  width: 58px;
+  height: 58px;
   object-fit: contain;
-  background: var(--foreground);
-  border-radius: 7px;
+  flex: none;
 }
 .site-footer .original-logo {
-  width: 76px;
-  height: 64px;
+  width: 68px;
+  height: 68px;
 }
 .service-image-1 {
   object-position: 65% center;
@@ -1850,8 +1849,8 @@ html.reduce-motion *::after {
 }
 @media (max-width: 600px) {
   .original-logo {
-    width: 53px;
-    height: 45px;
+    width: 48px;
+    height: 48px;
   }
   .wordmark {
     gap: 10px;
