@@ -9,4 +9,3 @@ bun install
 bun run dev
 ```
 
-The site runs at http://localhost:8080.
