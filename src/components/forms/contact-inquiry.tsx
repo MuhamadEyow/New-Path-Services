@@ -145,48 +145,45 @@ export function ContactInquiryPage({
   return (
     <>
       <PageHero
-        title={inquiry ? "Let Us Help You Find a New Path" : "Contact New Path Services"}
-        label={inquiry ? "GET SUPPORT" : "LET’S CONNECT"}
+        title={inquiry ? "Request Service Information" : "Contact Us"}
         description={
           inquiry
-            ? "Tell us which support you are interested in exploring for yourself, your family, or someone you support."
-            : "Every new path begins with a conversation. We look forward to connecting with you."
+            ? "Let us know which services you would like to learn more about for yourself, a family member, or someone you support."
+            : "Reach our office in Burnsville, Minnesota by phone, email, or the message form below."
         }
       />
-      <section className="section">
+      <section className="section white-band">
         <div className="container split items-start">
           <div className="contact-info">
-            <h2>{inquiry ? "Your Voice Matters" : "Let’s Start a Conversation"}</h2>
-            <p className="text-muted-foreground mt-4">{s.name}</p>
-            <p className="text-sm">
-              {s.director}
-              <br />
-              <span className="text-muted-foreground">Executive Director</span>
-            </p>
+            <h2>{s.name}</h2>
+            <div className="contact-director">
+              <strong>{s.director}</strong>
+              <span>Executive Director</span>
+            </div>
             <div className="contact-row">
-              <div className="icon-tile">
+              <div className="contact-icon">
                 <Phone />
               </div>
               <div>
-                <small>CALL US</small>
+                <small>Phone</small>
                 <a href={`tel:${s.phone}`}>{s.phone}</a>
               </div>
             </div>
             <div className="contact-row">
-              <div className="icon-tile">
+              <div className="contact-icon">
                 <Mail />
               </div>
               <div>
-                <small>EMAIL US</small>
+                <small>Email</small>
                 <a href={`mailto:${s.email}`}>{s.email}</a>
               </div>
             </div>
             <div className="contact-row">
-              <div className="icon-tile">
+              <div className="contact-icon">
                 <MapPin />
               </div>
               <div>
-                <small>OUR LOCATION</small>
+                <small>Office Address</small>
                 <address>{s.address}</address>
               </div>
             </div>

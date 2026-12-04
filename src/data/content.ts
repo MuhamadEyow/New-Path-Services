@@ -23,9 +23,9 @@ export const company = {
   phone: "651-403-1320",
   email: "Sheyhan.gelle@newpathservice.com",
   address: "201 W. Travelers Trail, Suite #286, Burnsville, MN 55337, United States",
-  heading: "Empowering Individuals. Creating New Paths.",
+  heading: "Support That Respects Your Choices and Your Way of Life.",
   description:
-    "At New Path Services, LLC, we empower individuals to live meaningful, independent, and determined lives through person-centered support, cultural understanding, and respect for individual choice.",
+    "At New Path Services, we believe everyone deserves to be heard, respected, and supported. We work with individuals to understand their needs, recognize their strengths, and provide support that reflects their personal choices and goals.",
   about:
     "The name New Path Services, LLC came from realizing that when adversity knocks on your front door, one is forced to seek out new ways of living, coping and managing life. Essentially, creating a new path to living. New Path Services, LLC is about providing people we serve with new approaches to life, one where they will feel empowered.",
   mission:
@@ -111,20 +111,20 @@ const serviceNames = [
   "Semi-Independent Living Skills",
 ];
 const descriptions = [
-  "Support for exploring everyday skills and personal independence.",
-  "An introduction to assistance related to unexpected support needs.",
-  "Person-centered companionship and meaningful social connection.",
-  "Support related to everyday activities in the home.",
-  "Individualized support for participation in home and community life.",
-  "An introduction to support related to overnight needs.",
-  "Individualized support centered on personal preferences and daily life.",
-  "An introduction to respite support for individuals and their support networks.",
-  "Person-centered support related to individual behavioral needs.",
-  "An introduction to respite related to times of crisis.",
-  "Specialized support shaped around individual needs and goals.",
-  "Support for exploring meaningful participation in employment.",
-  "Home-based support shaped around individual choices and goals.",
-  "Support for developing skills related to greater independence.",
+  "Practical training and day-to-day guidance for building everyday living skills and personal independence.",
+  "Support related to urgent or unexpected assistance needs outside routine daily schedules.",
+  "One-on-one companionship focused on social connection, conversation, and everyday community activities.",
+  "Assistance with routine household tasks to help maintain a safe, comfortable home environment.",
+  "Individualized support that helps adults manage daily routines at home and stay active in their community.",
+  "Overnight supervision and support tailored to individual safety and nighttime needs.",
+  "Direct, individualized assistance with daily routines shaped around a person's own preferences.",
+  "Short-term relief support for individuals and the family members or caregivers who assist them.",
+  "Person-centered planning and support designed around an individual's specific behavioral needs.",
+  "Temporary respite support during periods of urgent behavioral or situational crisis.",
+  "Targeted support arranged around specialized needs and personal goals identified by the individual's team.",
+  "Guidance and practical support for exploring and maintaining meaningful employment.",
+  "In-home and community support structured around an individual's own routines, choices, and goals.",
+  "Skill-building support for adults working toward greater independence in housing and daily life.",
 ];
 const icons = [
   Home,

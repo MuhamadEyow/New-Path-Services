@@ -4,10 +4,19 @@ import { type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { useSettings } from "@/services/store";
 import { categories, values, services } from "@/data/content";
-import heroAsset from "@/assets/community-support.jpg.asset.json";
+import heroConversationAsset from "@/assets/hero-conversation.jpg.asset.json";
+import independentLivingAsset from "@/assets/independent-living.jpg.asset.json";
+import caseManagementAsset from "@/assets/case-management.jpg.asset.json";
+import fgdmMeetingAsset from "@/assets/fgdm-meeting.jpg.asset.json";
+import communityWalkAsset from "@/assets/community-walk.jpg.asset.json";
 import logoAsset from "@/assets/nps-supportive-wheel-emblem.png.asset.json";
-import familyAsset from "@/assets/family-community.jpg.asset.json";
-export const images = { support: heroAsset.url, family: familyAsset.url };
+export const images = {
+  hero: heroConversationAsset.url,
+  living: independentLivingAsset.url,
+  caseManagement: caseManagementAsset.url,
+  fgdm: fgdmMeetingAsset.url,
+  community: communityWalkAsset.url,
+};
 export function Brand() {
   const s = useSettings();
   return (
@@ -32,7 +41,7 @@ export function Brand() {
 export function PageHero({
   title,
   description,
-  label = "NEW PATH SERVICES",
+  label,
   crumbs = [],
 }: {
   title: string;
@@ -54,7 +63,7 @@ export function PageHero({
           <ChevronRight />
           <span aria-current="page">{title}</span>
         </nav>
-        <div className="eyebrow">{label}</div>
+        {label && <div className="eyebrow">{label}</div>}
         <h1>{title}</h1>
         {description && <p>{description}</p>}
       </div>
@@ -100,8 +109,11 @@ export function ContactCTA() {
     <section className="contact-cta">
       <div className="container">
         <div>
-          <h2>Every New Path Begins with a Conversation</h2>
-          <p>Connect with our team to learn more about our services and how we may support you.</p>
+          <h2>Have Questions About Our Services?</h2>
+          <p>
+            Reach out to our team in Burnsville to discuss your needs or learn how our services may
+            fit your goals.
+          </p>
         </div>
         <div className="actions">
           <Button variant="ink" asChild>
@@ -110,7 +122,7 @@ export function ContactCTA() {
               <ArrowRight />
             </Link>
           </Button>
-          <Button variant="light" asChild>
+          <Button variant="outline" asChild>
             <a href={`tel:${s.phone}`}>
               <Phone />
               Call {s.phone}
@@ -143,12 +155,10 @@ export function CheckList({ items }: { items: string[] }) {
 }
 export function Values() {
   return (
-    <div className="four-grid">
-      {values.map((value) => (
-        <article className="card value-card" key={value.title}>
-          <div className="icon-tile">
-            <value.icon />
-          </div>
+    <div className="values-grid">
+      {values.map((value, index) => (
+        <article className="value-item" key={value.title}>
+          <span className="value-num">{String(index + 1).padStart(2, "0")}</span>
           <h3>{value.title}</h3>
           <p>{value.text}</p>
         </article>
@@ -162,20 +172,11 @@ export function MissionVision() {
     <section className="section dark-band">
       <div className="container split">
         <div className="mission-item">
-          <div className="eyebrow">OUR MISSION</div>
-          <h2>
-            Empower the individual.
-            <br />
-            Open the possibilities.
-          </h2>
+          <h2>Our Mission</h2>
           <p>{s.mission}</p>
         </div>
         <div className="mission-item">
-          <div className="eyebrow">OUR VISION</div>
-          <h2>
-            A strength-based perspective.
-            <br />A determined life.
-          </h2>
+          <h2>Our Vision</h2>
           <p>{s.vision}</p>
         </div>
       </div>
@@ -183,60 +184,87 @@ export function MissionVision() {
   );
 }
 export function CategoryCards() {
+  const meta = [
+    {
+      to: "/services/case-management" as const,
+      img: images.caseManagement,
+      alt: "A case manager and an adult reviewing a planner together at a quiet office table",
+    },
+    {
+      to: "/services/245d-waivered-services" as const,
+      img: images.living,
+      alt: "An adult preparing lunch in a home kitchen while a support worker assists nearby",
+    },
+    {
+      to: "/services/fgdm" as const,
+      img: images.fgdm,
+      alt: "Family members and a facilitator seated around a table having a calm discussion",
+    },
+  ];
   return (
-    <div className="three-grid">
-      {categories.map((item, index) => (
-        <Link
-          className="card service-card"
-          to={
-            index === 0
-              ? "/services/case-management"
-              : index === 1
-                ? "/services/245d-waivered-services"
-                : "/services/fgdm"
-          }
-          key={item.slug}
-        >
-          <img
-            src={index === 2 ? images.family : images.support}
-            className={`service-image-${index}`}
-            alt={
-              index === 0
-                ? "Two adults discussing their goals together"
-                : index === 1
-                  ? "Person-centered support in a welcoming community setting"
-                  : "Collaborative conversation in a community setting"
-            }
-            loading="lazy"
-          />
-          <div className="service-card-body">
-            <div className="icon-tile">
-              <item.icon />
+    <div className="category-list">
+      {categories.map((item, index) => {
+        const entry = meta[index] ?? meta[0]!;
+        return (
+          <article className="category-row" key={item.slug}>
+            <img src={entry.img} alt={entry.alt} loading="lazy" />
+            <div className="category-row-body">
+              <h3>{item.name}</h3>
+              <p>{item.description}</p>
+              <Link className="text-link" to={entry.to}>
+                Learn more
+                <ArrowRight />
+              </Link>
             </div>
-            <h3>{item.name}</h3>
-            <p>{item.description}</p>
-            <span className="text-link">
-              Learn More
-              <ArrowRight />
-            </span>
-          </div>
-        </Link>
-      ))}
+          </article>
+        );
+      })}
     </div>
   );
 }
 export function ServiceCards({ items = services }: { items?: typeof services }) {
   return (
-    <div className="three-grid">
+    <div className="service-directory">
       {items.map((item) => (
         <Link
           to="/services/245d/$slug"
           params={{ slug: item.slug }}
           key={item.slug}
-          className="card service-grid-card"
+          className="service-dir-row"
         >
-          <div className="icon-tile">
+          <span className="service-dir-icon" aria-hidden="true">
             <item.icon />
+          </span>
+          <div className="service-dir-text">
+            <h3>{item.name}</h3>
+            <p>{item.description}</p>
+          </div>
+          <ArrowRight className="service-dir-arrow" aria-hidden="true" />
+        </Link>
+      ))}
+    </div>
+  );
+}
+export function Sidebar() {
+  const s = useSettings();
+  return (
+    <aside className="sidebar">
+      <h3>Services</h3>
+      <Link to="/services/case-management">Waivered Case Management</Link>
+      <Link to="/services/245d-waivered-services">245D Waivered Services</Link>
+      <Link to="/services/fgdm">Family Group Decision Making Facilitation</Link>
+      <hr className="my-5" />
+      <h3>Direct Contact</h3>
+      <a href={`tel:${s.phone}`}>{s.phone}</a>
+      <a className="break-all" href={`mailto:${s.email}`}>
+        {s.email}
+      </a>
+      <div className="actions">
+        <SupportButton label="Request Information" />
+      </div>
+    </aside>
+  );
+}
           </div>
           <h3>{item.name}</h3>
           <p>{item.description}</p>
