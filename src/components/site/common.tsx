@@ -4,18 +4,29 @@ import { type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { useSettings } from "@/services/store";
 import { categories, values, services } from "@/data/content";
-import heroAsset from "@/assets/community-support.jpg.asset.json";
-import logoAsset from "@/assets/nps-supportive-wheel-emblem.png.asset.json";
-import familyAsset from "@/assets/family-community.jpg.asset.json";
-export const images = { support: heroAsset.url, family: familyAsset.url };
+import heroConversation from "@/assets/hero-conversation.jpg";
+import familyCommunity from "@/assets/family-community.jpg";
+import caseManagement from "@/assets/case-management.jpg";
+import independentLiving from "@/assets/independent-living.jpg";
+import fgdmMeeting from "@/assets/fgdm-meeting.jpg";
+import communityWalk from "@/assets/community-walk.jpg";
+import logo from "@/assets/NPS Orange Winged Emblem.png";
+export const images = {
+  hero: heroConversation,
+  family: familyCommunity,
+  caseManagement,
+  independentLiving,
+  fgdm: fgdmMeeting,
+  community: communityWalk,
+};
 export function Brand() {
   const s = useSettings();
   return (
     <Link to="/" className="wordmark" aria-label={`${s.name} home`}>
       <img
         className="original-logo"
-        src={logoAsset.url}
-        alt="New Path Services NPS supportive wheel emblem"
+        src={logo}
+        alt="New Path Services NPS emblem"
       />
       <div className="wordmark-name">
         {s.name === "New Path Services, LLC" ? (
@@ -198,14 +209,19 @@ export function CategoryCards() {
           key={item.slug}
         >
           <img
-            src={index === 2 ? images.family : images.support}
-            className={`service-image-${index}`}
+            src={
+              index === 0
+                ? images.caseManagement
+                : index === 1
+                  ? images.independentLiving
+                  : images.fgdm
+            }
             alt={
               index === 0
-                ? "Two adults discussing their goals together"
+                ? "A case manager and an adult reviewing a support plan together"
                 : index === 1
-                  ? "Person-centered support in a welcoming community setting"
-                  : "Collaborative conversation in a community setting"
+                  ? "A support professional helping an adult prepare a meal at home"
+                  : "A family and facilitator meeting around a table"
             }
             loading="lazy"
           />

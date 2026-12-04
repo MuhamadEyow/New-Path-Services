@@ -46,7 +46,7 @@ export function HomePage() {
       <section className="home-hero">
         <img
           className="hero-image"
-          src={images.support}
+          src={images.hero}
           alt="A wheelchair user and a support professional sharing a conversation over a notebook"
           fetchPriority="high"
         />
@@ -168,8 +168,8 @@ export function HomePage() {
           </div>
           <img
             className="photo"
-            src={images.support}
-            alt="An adult wheelchair user actively planning his personal goals"
+            src={images.community}
+            alt="A support professional and an adult walking together outside a community library"
             loading="lazy"
           />
         </div>
@@ -431,11 +431,11 @@ export function CategoryDetail({ category }: { category: "case-management" | "fg
           <div>
             <img
               className="photo mb-8"
-              src={fgdm ? images.family : images.support}
+              src={fgdm ? images.fgdm : images.caseManagement}
               alt={
                 fgdm
-                  ? "Diverse adults participating in a collaborative family conversation"
-                  : "A support professional and a wheelchair user discussing personal goals"
+                  ? "A family and facilitator meeting around a table"
+                  : "A case manager and an adult reviewing a support plan together"
               }
             />
             <div className="prose">
@@ -537,8 +537,8 @@ export function CareersPage() {
         <div className="container split">
           <img
             className="photo"
-            src={images.family}
-            alt="Adults sharing ideas in a welcoming community space"
+            src={images.community}
+            alt="A support professional and an adult walking together in the community"
           />
           <div>
             <SectionHeading

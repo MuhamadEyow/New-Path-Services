@@ -1836,12 +1836,6 @@ html.reduce-motion *::after {
   width: 68px;
   height: 68px;
 }
-.service-image-1 {
-  object-position: 65% center;
-}
-.service-image-2 {
-  object-position: 80% center;
-}
 .desktop-nav .nav-dropdown button {
   width: 22px;
   min-height: 44px;
