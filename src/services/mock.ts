@@ -84,18 +84,7 @@ export function getDatabase(): MockDatabase {
   let saved: string | null = null;
   try {
     if (typeof window !== "undefined") saved = localStorage.getItem(key);
-    if (saved) {
-      memory = JSON.parse(saved) as MockDatabase;
-      if (memory.settings?.heading === "Empowering Individuals. Creating New Paths.") {
-        memory.settings.heading = defaultSettings.heading;
-      }
-      if (
-        memory.settings?.description ===
-        "At New Path Services, LLC, we empower individuals to live meaningful, independent, and determined lives through person-centered support, cultural understanding, and respect for individual choice."
-      ) {
-        memory.settings.description = defaultSettings.description;
-      }
-    }
+    if (saved) memory = JSON.parse(saved) as MockDatabase;
   } catch {
     /* Corrupt storage safely falls back to synthetic data. */
   }

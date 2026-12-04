@@ -2,11 +2,16 @@ import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import {
   ArrowRight,
+  HeartHandshake,
+  Users,
+  Fingerprint,
+  Sprout,
   Search,
   Download,
   Mail,
   Phone,
   MapPin,
+  Check,
   Compass,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -39,100 +44,143 @@ export function HomePage() {
   return (
     <>
       <section className="home-hero">
+        <img
+          className="hero-image"
+          src={images.support}
+          alt="A wheelchair user and a support professional sharing a conversation over a notebook"
+          fetchPriority="high"
+        />
         <div className="container hero-inner">
           <div className="hero-copy">
-            <div className="eyebrow">NEW PATH SERVICES, LLC</div>
-            <h1>{s.heading}</h1>
-            <p className="hero-description">{s.description}</p>
+            <div className="eyebrow">WELCOME TO NEW PATH SERVICES</div>
+            {s.heading === "Empowering Individuals. Creating New Paths." ? (
+              <h1>
+                Empowering
+                <br />
+                Individuals.
+                <br />
+                Creating <span>New Paths.</span>
+              </h1>
+            ) : (
+              <h1>{s.heading}</h1>
+            )}
             <p className="hero-tagline">{s.tagline}</p>
+            <p className="hero-description">{s.description}</p>
             <div className="actions">
-              <Button asChild>
+              <SupportButton />
+              <Button variant="outline" asChild>
                 <Link to="/services">
-                  Learn About Our Services
+                  Explore Our Services
                   <ArrowRight />
                 </Link>
               </Button>
-              <Button variant="outline" asChild>
-                <Link to="/contact">Contact Our Team</Link>
-              </Button>
             </div>
           </div>
-          <div className="hero-media">
-            <img
-              src={images.hero}
-              alt="A support professional and an adult who uses a wheelchair having a calm conversation at a wooden table"
-              fetchPriority="high"
-            />
+          <div className="hero-caption">
+            <HeartHandshake />
+            <div>
+              <strong>Person-Centered Support</strong>
+              <small>Respect. Choice. Independence.</small>
+            </div>
           </div>
         </div>
       </section>
       <section className="principles">
         <div className="container">
           {[
-            "Person-Centered Support",
-            "Cultural Humility",
-            "Respect for Individual Choice",
-            "Dignity & Independence",
+            { icon: HeartHandshake, text: "Person-Centered Care" },
+            { icon: Users, text: "Cultural Humility" },
+            { icon: Fingerprint, text: "Individual Choice" },
+            { icon: Sprout, text: "Dignity & Independence" },
           ].map((item) => (
-            <div className="principle" key={item}>
-              <span>{item}</span>
+            <div className="principle" key={item.text}>
+              <item.icon />
+              <span>{item.text}</span>
             </div>
           ))}
+        </div>
+      </section>
+      <section className="section">
+        <div className="container split">
+          <div className="about-photo-wrap">
+            <img
+              className="photo"
+              src={images.family}
+              alt="A diverse group sharing ideas in a welcoming community space"
+              loading="lazy"
+            />
+            <div className="photo-note">
+              Every person has a voice.
+              <br />
+              Every path is personal.
+            </div>
+          </div>
+          <div>
+            <SectionHeading label="WHO WE ARE" title="A New Path Toward an Empowered Life" />
+            <p className="mt-6 text-muted-foreground text-sm leading-7">{s.about}</p>
+            <CheckList items={pride} />
+            <Button variant="outline" asChild>
+              <Link to="/about">
+                Learn More About Us
+                <ArrowRight />
+              </Link>
+            </Button>
+          </div>
         </div>
       </section>
       <section className="section white-band">
         <div className="container">
           <div className="section-header">
             <SectionHeading
-              title="Our Services"
-              text="We offer Waivered Case Management, 245D Waivered Services, and Family Group Decision Making Facilitation."
+              label="OUR SERVICES"
+              title="Support Designed Around You"
+              text="Explore our person-centered services designed to promote dignity, independence, individual choice, and meaningful participation in the community."
             />
             <Link className="text-link" to="/services">
-              View all services
+              Explore All Services
               <ArrowRight />
             </Link>
           </div>
           <CategoryCards />
         </div>
       </section>
-      <section className="section">
-        <div className="container split">
-          <div>
-            <SectionHeading
-              title="How We Work With Individuals and Families"
-              text="Based in Burnsville, Minnesota, New Path Services works alongside individuals, families, and support teams to build practical services around each person's own goals."
-            />
-            <CheckList items={pride} />
-            <Button variant="outline" asChild>
-              <Link to="/about">
-                About New Path Services
-                <ArrowRight />
-              </Link>
-            </Button>
-          </div>
-          <img
-            className="photo"
-            src={images.community}
-            alt="A support professional and a young adult walking and talking along a tree-lined neighborhood sidewalk"
-            loading="lazy"
-          />
-        </div>
-      </section>
       <MissionVision />
       <section className="section">
         <div className="container">
           <div className="section-header">
-            <SectionHeading title="Our Core Values" />
+            <SectionHeading
+              label="ROOTED IN RESPECT"
+              title="The Values That Guide Everything We Do"
+            />
           </div>
           <Values />
+        </div>
+      </section>
+      <section className="section soft-band">
+        <div className="container split">
+          <div>
+            <SectionHeading
+              label="WHAT WE BELIEVE"
+              title="A Voice. A Choice. A Life of Possibility."
+            />
+            <CheckList items={beliefs} />
+            <SupportButton />
+          </div>
+          <img
+            className="photo"
+            src={images.support}
+            alt="An adult wheelchair user actively planning his personal goals"
+            loading="lazy"
+          />
         </div>
       </section>
       <section className="section white-band">
         <div className="container">
           <div className="section-header">
             <SectionHeading
-              title="245D Waivered Services"
-              text="We provide 14 individualized 245D services supporting daily living, home routines, employment, and respite."
+              label="EVERYDAY INDEPENDENCE"
+              title="Explore Our 245D Services"
+              text="Individualized support for the things that matter in your life."
             />
             <Button variant="outline" asChild>
               <Link to="/services/245d-waivered-services">
@@ -141,7 +189,7 @@ export function HomePage() {
               </Link>
             </Button>
           </div>
-          <div className="service-compact-grid">
+          <div className="three-grid">
             {services
               .filter((item) =>
                 [
@@ -161,56 +209,42 @@ export function HomePage() {
                   key={item.slug}
                 >
                   <item.icon />
-                  <span>{item.name}</span>
+                  {item.name}
                   <ArrowRight />
                 </Link>
               ))}
           </div>
         </div>
       </section>
-      <section className="section soft-band">
-        <div className="container home-closing-grid">
-          <div className="info-panel">
-            <h2>Careers at New Path Services</h2>
-            <p>
-              We welcome general employment applications from people who value respect, cultural
-              humility, and person-centered support.
-            </p>
+      <section className="section">
+        <div className="container split">
+          <img
+            className="photo"
+            src={images.family}
+            alt="People collaborating in a supportive community setting"
+            loading="lazy"
+          />
+          <div>
+            <SectionHeading
+              label="JOIN OUR PURPOSE"
+              title="Make a Meaningful Difference"
+              text="Interested in supporting individuals to live empowered and determined lives? Explore opportunities to become part of New Path Services, LLC."
+            />
             <div className="actions">
-              <Button variant="outline" asChild>
+              <Button asChild>
                 <Link to="/careers">
-                  Careers & Application
+                  Explore Careers
                   <ArrowRight />
                 </Link>
               </Button>
-            </div>
-          </div>
-          <div className="info-panel">
-            <h2>Contact Our Office</h2>
-            <p>
-              {s.name} · {s.address}
-            </p>
-            <div className="home-closing-links">
-              <a href={`tel:${s.phone}`}>
-                <Phone />
-                {s.phone}
-              </a>
-              <a href={`mailto:${s.email}`}>
-                <Mail />
-                {s.email}
-              </a>
-            </div>
-            <div className="actions">
-              <Button asChild>
-                <Link to="/contact">
-                  Contact Our Team
-                  <ArrowRight />
-                </Link>
+              <Button variant="outline" asChild>
+                <Link to="/careers/apply">Apply Now</Link>
               </Button>
             </div>
           </div>
         </div>
       </section>
+      <ContactCTA />
     </>
   );
 }
@@ -220,68 +254,56 @@ export function AboutPage() {
     <>
       <PageHero
         title="About New Path Services"
-        description="Person-centered disability and family support services based in Burnsville, Minnesota."
+        description="Respecting individual choice. Recognizing personal strengths. Creating new paths together."
       />
-      <section className="section white-band">
+      <section className="section">
         <div className="container split">
+          <img
+            className="photo"
+            src={images.family}
+            alt="A diverse group connecting and sharing their perspectives"
+          />
           <div>
-            <SectionHeading title="Our Story" />
-            <p className="mt-5 text-muted-foreground editorial-text">{s.about}</p>
+            <SectionHeading label="OUR STORY" title="A New Path Toward an Empowered Life" />
+            <p className="mt-6 text-muted-foreground">{s.about}</p>
             <h3 className="mt-8">What We Take Pride In</h3>
             <CheckList items={pride} />
           </div>
-          <img
-            className="photo"
-            src={images.living}
-            alt="An adult preparing lunch in a home kitchen while a support professional assists nearby"
-          />
         </div>
       </section>
+      <MissionVision />
       <section className="section">
-        <div className="container mission-light-grid">
-          <div className="mission-light-item">
-            <h2>Our Mission</h2>
-            <p>{s.mission}</p>
-          </div>
-          <div className="mission-light-item">
-            <h2>Our Vision</h2>
-            <p>{s.vision}</p>
-          </div>
-        </div>
-      </section>
-      <section className="section white-band">
         <div className="container">
           <div className="section-header">
-            <SectionHeading
-              title="What Matters to Us"
-              text="Our services are grounded in respect for each individual's voice, rights, privacy, and support network."
-            />
+            <SectionHeading label="OUR VALUES" title="The Values That Guide Us" />
           </div>
           <Values />
-          <div className="split mt-14">
-            <div>
-              <h3>Our Beliefs</h3>
-              <CheckList items={beliefs} />
-            </div>
-            <div className="leadership-box">
-              <h3>Leadership</h3>
-              <p className="leadership-name">{s.director}</p>
-              <p className="leadership-role">Executive Director · {s.name}</p>
-              <div className="home-closing-links mt-5">
-                <a href={`tel:${s.phone}`}>
-                  <Phone />
-                  {s.phone}
-                </a>
-                <a className="break-all" href={`mailto:${s.email}`}>
-                  <Mail />
-                  {s.email}
-                </a>
-                <span>
-                  <MapPin />
-                  {s.address}
-                </span>
+        </div>
+      </section>
+      <section className="section soft-band">
+        <div className="container split">
+          <div>
+            <SectionHeading label="OUR BELIEFS" title="Every Person Has a Voice" />
+            <CheckList items={beliefs} />
+          </div>
+          <div>
+            <div className="eyebrow">LEADERSHIP</div>
+            <div className="flex items-center gap-5 mb-6">
+              <div className="initials-avatar">SG</div>
+              <div>
+                <h3>{s.director}</h3>
+                <p className="text-muted-foreground text-sm mt-1 mb-0">Executive Director</p>
               </div>
             </div>
+            <a className="text-link" href={`tel:${s.phone}`}>
+              <Phone />
+              {s.phone}
+            </a>
+            <br />
+            <a className="text-link mt-3 break-all" href={`mailto:${s.email}`}>
+              <Mail />
+              {s.email}
+            </a>
           </div>
         </div>
       </section>
@@ -293,15 +315,17 @@ export function ServicesPage() {
   return (
     <>
       <PageHero
-        title="Our Services"
-        description="Waivered Case Management, 245D Waivered Services, and Family Group Decision Making Facilitation."
+        title="Support Designed Around You"
+        label="OUR SERVICES"
+        description="Person-centered services that recognize your strengths, respect your choices, and support meaningful community living."
       />
       <section className="section white-band">
         <div className="container">
           <div className="section-header">
             <SectionHeading
-              title="Core Service Areas"
-              text="Select a service area below to read how we work and what each program involves."
+              label="THREE PATHS. ONE PURPOSE."
+              title="Our Services"
+              text="Explore the support that is right for you, your family, or someone you support."
             />
           </div>
           <CategoryCards />
@@ -311,11 +335,11 @@ export function ServicesPage() {
         <div className="container">
           <div className="section-header">
             <SectionHeading
-              title="245D Waivered Services Directory"
-              text="Browse all 14 individualized 245D services we offer."
+              label="245D WAIVERED SERVICES"
+              title="Individualized Support for Everyday Life"
             />
             <Link className="text-link" to="/services/245d-waivered-services">
-              Search all 14 services
+              Search All 14 Services
               <ArrowRight />
             </Link>
           </div>
@@ -325,8 +349,9 @@ export function ServicesPage() {
       <section className="section soft-band">
         <div className="container split">
           <SectionHeading
-            title="How We Approach Support"
-            text="Services and supports are shaped around each individual's interests, priorities, and chosen support team."
+            label="OUR APPROACH"
+            title="Your Strengths. Your Choices. Your Path."
+            text="The services and supports developed are unique to each individual, guided by their interests, concerns, and team of choice."
           />
           <CheckList
             items={[
@@ -348,10 +373,10 @@ export function DirectoryPage() {
     <>
       <PageHero
         title="245D Waivered Services"
-        description="Browse or search our 14 individualized 245D services."
+        description="Explore individualized supports for independence, personal goals, and meaningful community living."
         crumbs={["Our Services"]}
       />
-      <section className="section white-band">
+      <section className="section">
         <div className="container">
           <div className="directory-tools">
             <div className="search-wrap">
@@ -397,24 +422,24 @@ export function CategoryDetail({ category }: { category: "case-management" | "fg
         crumbs={["Our Services"]}
         description={
           fgdm
-            ? "Independent facilitation bringing families and agency personnel together to plan for safety and well-being."
-            : "Person-centered case management guided by each individual's strengths, interests, and chosen team."
+            ? "Collaborative, family-centered planning that respects every family’s unique strengths."
+            : "Recognizing individual strengths, respecting choices, and supporting a meaningful life on your terms."
         }
       />
-      <section className="section white-band">
+      <section className="section">
         <div className="container content-sidebar">
           <div>
             <img
               className="photo mb-8"
-              src={fgdm ? images.fgdm : images.caseManagement}
+              src={fgdm ? images.family : images.support}
               alt={
                 fgdm
-                  ? "Family members and a facilitator seated around a wooden meeting table having a respectful discussion"
-                  : "A case manager and an adult reviewing a planner and notes together at an office table"
+                  ? "Diverse adults participating in a collaborative family conversation"
+                  : "A support professional and a wheelchair user discussing personal goals"
               }
             />
             <div className="prose">
-              <h2>{fgdm ? "How FGDM Works" : "Our Case Management Approach"}</h2>
+              <h2>{fgdm ? "Bringing Families Together" : "A Person-Centered Approach"}</h2>
               <p>{fgdm ? fgdmDescription : caseDescription}</p>
               {fgdm && <Notice>{fgdmAvailability}</Notice>}
               <CheckList
@@ -448,16 +473,13 @@ export function CategoryDetail({ category }: { category: "case-management" | "fg
           <Sidebar />
         </div>
       </section>
+      <ContactCTA />
     </>
   );
 }
 export function IndividualServicePage({ slug }: { slug: string }) {
   const service = services.find((item) => item.slug === slug);
   if (!service) return <NotFoundPage />;
-  const currentIndex = services.findIndex((item) => item.slug === slug);
-  const related = [1, 2, 3]
-    .map((offset) => services[(currentIndex + offset) % services.length])
-    .filter((item): item is (typeof services)[number] => Boolean(item));
   return (
     <>
       <PageHero
@@ -465,28 +487,26 @@ export function IndividualServicePage({ slug }: { slug: string }) {
         crumbs={["Our Services", "245D Waivered Services"]}
         description={service.description}
       />
-      <section className="section white-band">
+      <section className="section">
         <div className="container content-sidebar">
           <div>
+            <div className="service-detail-icon">
+              <service.icon />
+            </div>
             <div className="prose">
-              <div className="service-detail-heading">
-                <span className="service-dir-icon" aria-hidden="true">
-                  <service.icon />
-                </span>
-                <h2>Overview</h2>
-              </div>
+              <h2>Support Centered on You</h2>
               <p>{service.description}</p>
-              <h2>How We Provide Support</h2>
+              <h2>A Person-Centered Approach</h2>
               <p>
-                Every person we work with has distinct preferences, routines, and goals. We
-                coordinate with the individual and their chosen support team so services reflect
-                their priorities and support daily independence.
+                We recognize that every individual has unique strengths, interests, and preferences.
+                Our approach values your voice, respects your choices, and supports meaningful
+                participation in your life and community.
               </p>
               <CheckList
                 items={[
-                  "Centered on the individual's own strengths and goals.",
-                  "Guided by personal choice and the individual's support team.",
-                  "Delivered with respect for dignity, privacy, and culture.",
+                  "Your individual strengths and goals.",
+                  "Your choices and team of support.",
+                  "Your dignity and independence.",
                 ]}
               />
               <div className="actions">
@@ -496,10 +516,8 @@ export function IndividualServicePage({ slug }: { slug: string }) {
                 </Button>
               </div>
             </div>
-            <div className="related-services">
-              <h2>Other 245D Services</h2>
-              <ServiceCards items={related} />
-            </div>
+            <h2 className="mt-14 mb-7 text-2xl">Related Services</h2>
+            <ServiceCards items={services.filter((item) => item.slug !== slug).slice(0, 3)} />
           </div>
           <Sidebar />
         </div>
@@ -511,36 +529,41 @@ export function CareersPage() {
   return (
     <>
       <PageHero
-        title="Careers at New Path Services"
-        description="Learn about our values and how to submit a general employment application."
+        title="Make a Difference. Help Create New Paths."
+        label="CAREERS AT NEW PATH SERVICES"
+        description="Bring your commitment to dignity, cultural humility, and individual choice to meaningful work."
       />
-      <section className="section white-band">
+      <section className="section">
         <div className="container split">
+          <img
+            className="photo"
+            src={images.family}
+            alt="Adults sharing ideas in a welcoming community space"
+          />
           <div>
             <SectionHeading
-              title="Working With New Path Services"
-              text="We welcome general employment applications from individuals who share our commitment to respectful, person-centered disability and family support."
+              label="WORK WITH PURPOSE"
+              title="Careers at New Path Services"
+              text="Interested in supporting individuals to live empowered and determined lives? We welcome general employment applications from people who share our person-centered values."
             />
             <CheckList
               items={[
-                "Respect for individuality, race, culture, and ethnicity.",
-                "Practicing cultural humility in day-to-day work.",
-                "Encouraging independence and individual choice.",
-                "Honoring basic human dignity and privacy.",
+                "Respect for individuality.",
+                "Cultural humility.",
+                "Empowering others and encouraging independence.",
+                "Honoring basic human dignity.",
               ]}
             />
           </div>
-          <img
-            className="photo"
-            src={images.community}
-            alt="A support professional and a young adult walking together along a quiet neighborhood sidewalk"
-          />
         </div>
       </section>
-      <section className="section">
+      <section className="section white-band">
         <div className="container">
           <div className="section-header">
-            <SectionHeading title="Our Organizational Values" />
+            <SectionHeading
+              label="OUR ORGANIZATIONAL VALUES"
+              title="Meaningful Work Begins with Respect"
+            />
           </div>
           <Values />
         </div>
@@ -549,15 +572,16 @@ export function CareersPage() {
         <div className="container split">
           <div>
             <SectionHeading
+              label="TAKE THE NEXT STEP"
               title="Employment Application"
-              text="You can complete a general employment application online or download our original application document. No specific current job openings are listed at this time."
+              text="Complete a general employment application online or download our original application form. No specific current openings are listed."
             />
             <Notice>
               The online application is a demonstration only and is not transmitted to the company.
               Contact our team about submitting an actual application.
             </Notice>
           </div>
-          <div className="info-panel form-stack">
+          <div className="form-stack">
             <Button asChild size="lg">
               <Link to="/careers/apply">
                 Complete Online Application
@@ -579,6 +603,7 @@ export function CareersPage() {
           </div>
         </div>
       </section>
+      <ContactCTA />
     </>
   );
 }

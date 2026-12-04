@@ -207,7 +207,10 @@ function Footer() {
           <div>
             <Brand />
             <p>{s.tagline}</p>
-            <p>Person-centered disability and community support services in Burnsville, Minnesota.</p>
+            <p>
+              Person-centered support. Individual choice. New paths toward meaningful, independent
+              lives.
+            </p>
           </div>
           <div>
             <h3>Quick Links</h3>
