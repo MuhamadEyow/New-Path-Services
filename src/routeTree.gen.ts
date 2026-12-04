@@ -10,33 +10,324 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AccessibilityRouteImport } from './routes/accessibility'
+import { Route as ApplicationSuccessRouteImport } from './routes/application-success'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
+import { Route as ServiceInquiryRouteImport } from './routes/service-inquiry'
+import { Route as AdminDashboardRouteImport } from './routes/admin.dashboard'
+import { Route as AdminLoginRouteImport } from './routes/admin.login'
+import { Route as AdminSettingsRouteImport } from './routes/admin.settings'
+import { Route as CareersIndexRouteImport } from './routes/careers.index'
+import { Route as CareersApplyRouteImport } from './routes/careers.apply'
+import { Route as ServicesIndexRouteImport } from './routes/services.index'
+import { Route as Services245dWaiveredServicesRouteImport } from './routes/services.245d-waivered-services'
+import { Route as ServicesCaseManagementRouteImport } from './routes/services.case-management'
+import { Route as ServicesFgdmRouteImport } from './routes/services.fgdm'
+import { Route as AdminApplicationsIndexRouteImport } from './routes/admin.applications.index'
+import { Route as AdminApplicationsIdRouteImport } from './routes/admin.applications.$id'
+import { Route as AdminInquiriesIndexRouteImport } from './routes/admin.inquiries.index'
+import { Route as AdminInquiriesIdRouteImport } from './routes/admin.inquiries.$id'
+import { Route as AdminMessagesIndexRouteImport } from './routes/admin.messages.index'
+import { Route as AdminMessagesIdRouteImport } from './routes/admin.messages.$id'
+import { Route as Services245dSlugRouteImport } from './routes/services.245d.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccessibilityRoute = AccessibilityRouteImport.update({
+  id: '/accessibility',
+  path: '/accessibility',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApplicationSuccessRoute = ApplicationSuccessRouteImport.update({
+  id: '/application-success',
+  path: '/application-success',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiceInquiryRoute = ServiceInquiryRouteImport.update({
+  id: '/service-inquiry',
+  path: '/service-inquiry',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminDashboardRoute = AdminDashboardRouteImport.update({
+  id: '/admin/dashboard',
+  path: '/admin/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/admin/login',
+  path: '/admin/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminSettingsRoute = AdminSettingsRouteImport.update({
+  id: '/admin/settings',
+  path: '/admin/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CareersIndexRoute = CareersIndexRouteImport.update({
+  id: '/careers/',
+  path: '/careers/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CareersApplyRoute = CareersApplyRouteImport.update({
+  id: '/careers/apply',
+  path: '/careers/apply',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesIndexRoute = ServicesIndexRouteImport.update({
+  id: '/services/',
+  path: '/services/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Services245dWaiveredServicesRoute =
+  Services245dWaiveredServicesRouteImport.update({
+    id: '/services/245d-waivered-services',
+    path: '/services/245d-waivered-services',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServicesCaseManagementRoute = ServicesCaseManagementRouteImport.update({
+  id: '/services/case-management',
+  path: '/services/case-management',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesFgdmRoute = ServicesFgdmRouteImport.update({
+  id: '/services/fgdm',
+  path: '/services/fgdm',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminApplicationsIndexRoute = AdminApplicationsIndexRouteImport.update({
+  id: '/admin/applications/',
+  path: '/admin/applications/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminApplicationsIdRoute = AdminApplicationsIdRouteImport.update({
+  id: '/admin/applications/$id',
+  path: '/admin/applications/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminInquiriesIndexRoute = AdminInquiriesIndexRouteImport.update({
+  id: '/admin/inquiries/',
+  path: '/admin/inquiries/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminInquiriesIdRoute = AdminInquiriesIdRouteImport.update({
+  id: '/admin/inquiries/$id',
+  path: '/admin/inquiries/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminMessagesIndexRoute = AdminMessagesIndexRouteImport.update({
+  id: '/admin/messages/',
+  path: '/admin/messages/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminMessagesIdRoute = AdminMessagesIdRouteImport.update({
+  id: '/admin/messages/$id',
+  path: '/admin/messages/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Services245dSlugRoute = Services245dSlugRouteImport.update({
+  id: '/services/245d/$slug',
+  path: '/services/245d/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/accessibility': typeof AccessibilityRoute
+  '/application-success': typeof ApplicationSuccessRoute
+  '/contact': typeof ContactRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/service-inquiry': typeof ServiceInquiryRoute
+  '/admin/dashboard': typeof AdminDashboardRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/careers/apply': typeof CareersApplyRoute
+  '/services/245d-waivered-services': typeof Services245dWaiveredServicesRoute
+  '/services/case-management': typeof ServicesCaseManagementRoute
+  '/services/fgdm': typeof ServicesFgdmRoute
+  '/careers/': typeof CareersIndexRoute
+  '/services/': typeof ServicesIndexRoute
+  '/admin/applications/$id': typeof AdminApplicationsIdRoute
+  '/admin/inquiries/$id': typeof AdminInquiriesIdRoute
+  '/admin/messages/$id': typeof AdminMessagesIdRoute
+  '/services/245d/$slug': typeof Services245dSlugRoute
+  '/admin/applications/': typeof AdminApplicationsIndexRoute
+  '/admin/inquiries/': typeof AdminInquiriesIndexRoute
+  '/admin/messages/': typeof AdminMessagesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/accessibility': typeof AccessibilityRoute
+  '/application-success': typeof ApplicationSuccessRoute
+  '/contact': typeof ContactRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/service-inquiry': typeof ServiceInquiryRoute
+  '/admin/dashboard': typeof AdminDashboardRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/careers/apply': typeof CareersApplyRoute
+  '/services/245d-waivered-services': typeof Services245dWaiveredServicesRoute
+  '/services/case-management': typeof ServicesCaseManagementRoute
+  '/services/fgdm': typeof ServicesFgdmRoute
+  '/careers': typeof CareersIndexRoute
+  '/services': typeof ServicesIndexRoute
+  '/admin/applications/$id': typeof AdminApplicationsIdRoute
+  '/admin/inquiries/$id': typeof AdminInquiriesIdRoute
+  '/admin/messages/$id': typeof AdminMessagesIdRoute
+  '/services/245d/$slug': typeof Services245dSlugRoute
+  '/admin/applications': typeof AdminApplicationsIndexRoute
+  '/admin/inquiries': typeof AdminInquiriesIndexRoute
+  '/admin/messages': typeof AdminMessagesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/accessibility': typeof AccessibilityRoute
+  '/application-success': typeof ApplicationSuccessRoute
+  '/contact': typeof ContactRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/service-inquiry': typeof ServiceInquiryRoute
+  '/admin/dashboard': typeof AdminDashboardRoute
+  '/admin/login': typeof AdminLoginRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/careers/apply': typeof CareersApplyRoute
+  '/services/245d-waivered-services': typeof Services245dWaiveredServicesRoute
+  '/services/case-management': typeof ServicesCaseManagementRoute
+  '/services/fgdm': typeof ServicesFgdmRoute
+  '/careers/': typeof CareersIndexRoute
+  '/services/': typeof ServicesIndexRoute
+  '/admin/applications/$id': typeof AdminApplicationsIdRoute
+  '/admin/inquiries/$id': typeof AdminInquiriesIdRoute
+  '/admin/messages/$id': typeof AdminMessagesIdRoute
+  '/services/245d/$slug': typeof Services245dSlugRoute
+  '/admin/applications/': typeof AdminApplicationsIndexRoute
+  '/admin/inquiries/': typeof AdminInquiriesIndexRoute
+  '/admin/messages/': typeof AdminMessagesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/accessibility'
+    | '/application-success'
+    | '/contact'
+    | '/privacy-policy'
+    | '/service-inquiry'
+    | '/admin/dashboard'
+    | '/admin/login'
+    | '/admin/settings'
+    | '/careers/apply'
+    | '/services/245d-waivered-services'
+    | '/services/case-management'
+    | '/services/fgdm'
+    | '/careers/'
+    | '/services/'
+    | '/admin/applications/$id'
+    | '/admin/inquiries/$id'
+    | '/admin/messages/$id'
+    | '/services/245d/$slug'
+    | '/admin/applications/'
+    | '/admin/inquiries/'
+    | '/admin/messages/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/accessibility'
+    | '/application-success'
+    | '/contact'
+    | '/privacy-policy'
+    | '/service-inquiry'
+    | '/admin/dashboard'
+    | '/admin/login'
+    | '/admin/settings'
+    | '/careers/apply'
+    | '/services/245d-waivered-services'
+    | '/services/case-management'
+    | '/services/fgdm'
+    | '/careers'
+    | '/services'
+    | '/admin/applications/$id'
+    | '/admin/inquiries/$id'
+    | '/admin/messages/$id'
+    | '/services/245d/$slug'
+    | '/admin/applications'
+    | '/admin/inquiries'
+    | '/admin/messages'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/accessibility'
+    | '/application-success'
+    | '/contact'
+    | '/privacy-policy'
+    | '/service-inquiry'
+    | '/admin/dashboard'
+    | '/admin/login'
+    | '/admin/settings'
+    | '/careers/apply'
+    | '/services/245d-waivered-services'
+    | '/services/case-management'
+    | '/services/fgdm'
+    | '/careers/'
+    | '/services/'
+    | '/admin/applications/$id'
+    | '/admin/inquiries/$id'
+    | '/admin/messages/$id'
+    | '/services/245d/$slug'
+    | '/admin/applications/'
+    | '/admin/inquiries/'
+    | '/admin/messages/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  AccessibilityRoute: typeof AccessibilityRoute
+  ApplicationSuccessRoute: typeof ApplicationSuccessRoute
+  ContactRoute: typeof ContactRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
+  ServiceInquiryRoute: typeof ServiceInquiryRoute
+  AdminDashboardRoute: typeof AdminDashboardRoute
+  AdminLoginRoute: typeof AdminLoginRoute
+  AdminSettingsRoute: typeof AdminSettingsRoute
+  CareersApplyRoute: typeof CareersApplyRoute
+  Services245dWaiveredServicesRoute: typeof Services245dWaiveredServicesRoute
+  ServicesCaseManagementRoute: typeof ServicesCaseManagementRoute
+  ServicesFgdmRoute: typeof ServicesFgdmRoute
+  CareersIndexRoute: typeof CareersIndexRoute
+  ServicesIndexRoute: typeof ServicesIndexRoute
+  AdminApplicationsIdRoute: typeof AdminApplicationsIdRoute
+  AdminInquiriesIdRoute: typeof AdminInquiriesIdRoute
+  AdminMessagesIdRoute: typeof AdminMessagesIdRoute
+  Services245dSlugRoute: typeof Services245dSlugRoute
+  AdminApplicationsIndexRoute: typeof AdminApplicationsIndexRoute
+  AdminInquiriesIndexRoute: typeof AdminInquiriesIndexRoute
+  AdminMessagesIndexRoute: typeof AdminMessagesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +339,187 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/accessibility': {
+      id: '/accessibility'
+      path: '/accessibility'
+      fullPath: '/accessibility'
+      preLoaderRoute: typeof AccessibilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/application-success': {
+      id: '/application-success'
+      path: '/application-success'
+      fullPath: '/application-success'
+      preLoaderRoute: typeof ApplicationSuccessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/service-inquiry': {
+      id: '/service-inquiry'
+      path: '/service-inquiry'
+      fullPath: '/service-inquiry'
+      preLoaderRoute: typeof ServiceInquiryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/dashboard': {
+      id: '/admin/dashboard'
+      path: '/admin/dashboard'
+      fullPath: '/admin/dashboard'
+      preLoaderRoute: typeof AdminDashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/login': {
+      id: '/admin/login'
+      path: '/admin/login'
+      fullPath: '/admin/login'
+      preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/settings': {
+      id: '/admin/settings'
+      path: '/admin/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AdminSettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/careers/': {
+      id: '/careers/'
+      path: '/careers'
+      fullPath: '/careers/'
+      preLoaderRoute: typeof CareersIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/careers/apply': {
+      id: '/careers/apply'
+      path: '/careers/apply'
+      fullPath: '/careers/apply'
+      preLoaderRoute: typeof CareersApplyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/': {
+      id: '/services/'
+      path: '/services'
+      fullPath: '/services/'
+      preLoaderRoute: typeof ServicesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/245d-waivered-services': {
+      id: '/services/245d-waivered-services'
+      path: '/services/245d-waivered-services'
+      fullPath: '/services/245d-waivered-services'
+      preLoaderRoute: typeof Services245dWaiveredServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/case-management': {
+      id: '/services/case-management'
+      path: '/services/case-management'
+      fullPath: '/services/case-management'
+      preLoaderRoute: typeof ServicesCaseManagementRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/fgdm': {
+      id: '/services/fgdm'
+      path: '/services/fgdm'
+      fullPath: '/services/fgdm'
+      preLoaderRoute: typeof ServicesFgdmRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/applications/': {
+      id: '/admin/applications/'
+      path: '/admin/applications'
+      fullPath: '/admin/applications/'
+      preLoaderRoute: typeof AdminApplicationsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/applications/$id': {
+      id: '/admin/applications/$id'
+      path: '/admin/applications/$id'
+      fullPath: '/admin/applications/$id'
+      preLoaderRoute: typeof AdminApplicationsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/inquiries/': {
+      id: '/admin/inquiries/'
+      path: '/admin/inquiries'
+      fullPath: '/admin/inquiries/'
+      preLoaderRoute: typeof AdminInquiriesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/inquiries/$id': {
+      id: '/admin/inquiries/$id'
+      path: '/admin/inquiries/$id'
+      fullPath: '/admin/inquiries/$id'
+      preLoaderRoute: typeof AdminInquiriesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/messages/': {
+      id: '/admin/messages/'
+      path: '/admin/messages'
+      fullPath: '/admin/messages/'
+      preLoaderRoute: typeof AdminMessagesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/messages/$id': {
+      id: '/admin/messages/$id'
+      path: '/admin/messages/$id'
+      fullPath: '/admin/messages/$id'
+      preLoaderRoute: typeof AdminMessagesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/245d/$slug': {
+      id: '/services/245d/$slug'
+      path: '/services/245d/$slug'
+      fullPath: '/services/245d/$slug'
+      preLoaderRoute: typeof Services245dSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  AccessibilityRoute: AccessibilityRoute,
+  ApplicationSuccessRoute: ApplicationSuccessRoute,
+  ContactRoute: ContactRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
+  ServiceInquiryRoute: ServiceInquiryRoute,
+  AdminDashboardRoute: AdminDashboardRoute,
+  AdminLoginRoute: AdminLoginRoute,
+  AdminSettingsRoute: AdminSettingsRoute,
+  CareersApplyRoute: CareersApplyRoute,
+  Services245dWaiveredServicesRoute: Services245dWaiveredServicesRoute,
+  ServicesCaseManagementRoute: ServicesCaseManagementRoute,
+  ServicesFgdmRoute: ServicesFgdmRoute,
+  CareersIndexRoute: CareersIndexRoute,
+  ServicesIndexRoute: ServicesIndexRoute,
+  AdminApplicationsIdRoute: AdminApplicationsIdRoute,
+  AdminInquiriesIdRoute: AdminInquiriesIdRoute,
+  AdminMessagesIdRoute: AdminMessagesIdRoute,
+  Services245dSlugRoute: Services245dSlugRoute,
+  AdminApplicationsIndexRoute: AdminApplicationsIndexRoute,
+  AdminInquiriesIndexRoute: AdminInquiriesIndexRoute,
+  AdminMessagesIndexRoute: AdminMessagesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
